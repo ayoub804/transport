@@ -47,6 +47,17 @@ export default function DriverScanPage() {
     setCameraError("");
     setResult(null);
     try {
+      if (!window.isSecureContext) {
+        throw new Error(
+          "Camera access requires HTTPS when opening the app from another device. Use a trusted HTTPS address or upload the ticket image instead.",
+        );
+      }
+      if (typeof navigator.mediaDevices?.getUserMedia !== "function") {
+        throw new Error(
+          "This browser does not support camera access. Try a current browser or upload the ticket image instead.",
+        );
+      }
+
       const reader = new BrowserQRCodeReader();
       let decodedOnce = false;
       const startedAt = Date.now();

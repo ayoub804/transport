@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Wayfare vibrance layer: loaded after comic.css.
+   Hotter palette, rainbow accents, per-card color cycling, voxel scene sizing.
+   ========================================================================== */
+
+:root, :root[data-theme="light"] {
+  --paper:#fff4d6; --panel:#ffffff; --surface:#ffe9a8; --hover:#ffe27a;
+  --red:#ff2d55; --lime:#ff2d55; --magenta:#ff2e9a; --cyan:#12c8ec; --yellow:#ffd60a;
+  --purple:#7b2cff; --orange:#ff8a00; --green2:#19e58a; --blue:#2f5bff;
+  --rainbow:linear-gradient(90deg,#ff2d55,#ff8a00,#ffd60a,#19e58a,#12c8ec,#7b2cff,#ff2e9a);
+}
+:root[data-theme="dark"] {
+  --paper:#120a3a; --panel:#1d1457; --surface:#2a1d78; --hover:#3a2a9a;
+  --red:#ff3b6b; --lime:#ff3b6b; --magenta:#ff4db8; --cyan:#35e0ff; --yellow:#ffd60a;
+  --purple:#9b5cff; --orange:#ff9a1f; --green2:#2dffa0; --blue:#4d7bff; --hard:#ff4db8;
+  --rainbow:linear-gradient(90deg,#ff3b6b,#ff9a1f,#ffd60a,#2dffa0,#35e0ff,#9b5cff,#ff4db8);
+}
+
+/* ---------- Four-corner halftone in four colors ---------- */
+body::before { background:radial-gradient(circle,var(--magenta) 1.8px,transparent 2.4px) 0 0/9px 9px; opacity:.6; }
+body::after  { background:radial-gradient(circle,var(--cyan) 1.8px,transparent 2.4px) 0 0/9px 9px; opacity:.6; }
+html::before, html::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; }
+html::before { background:radial-gradient(circle,var(--yellow) 1.8px,transparent 2.4px) 0 0/9px 9px; -webkit-mask-image:linear-gradient(140deg,#000 0,transparent 20%); mask-image:linear-gradient(140deg,#000 0,transparent 20%); }
+html::after  { background:radial-gradient(circle,var(--purple) 1.8px,transparent 2.4px) 0 0/9px 9px; -webkit-mask-image:linear-gradient(320deg,#000 0,transparent 22%); mask-image:linear-gradient(320deg,#000 0,transparent 22%); }
+
+/* ---------- Rainbow strips ---------- */
+.page-heading::after { height:14px; background:var(--rainbow); border:3px solid var(--edge); box-shadow:0 5px 0 var(--edge); }
+.page-heading h1 { text-shadow:3px 3px 0 var(--magenta), -2px -2px 0 var(--cyan); }
+.section-title { text-shadow:2px 2px 0 var(--cyan); }
+@media (min-width:761px) {
+  .sidebar { box-shadow:0 6px 0 var(--edge); }
+  .sidebar::after { content:""; position:absolute; left:0; right:0; bottom:-14px; height:8px; background:var(--rainbow); border-bottom:3px solid var(--edge); pointer-events:none; }
+}
+@media (max-width:760px) { .sidebar { box-shadow:6px 0 0 var(--magenta); } }
+.journey-benefits { border-image:var(--rainbow) 1; border-top-width:6px; }
+.public-footer { border-image:var(--rainbow) 1; border-top-width:6px; }
+
+/* ---------- Buttons ---------- */
+.button-primary,.button-dark { background:linear-gradient(135deg,var(--red),var(--magenta)); }
+.button-primary:hover:not(:disabled),.button-dark:hover:not(:disabled) { background:var(--yellow); }
+.button-secondary { color:#0d1226; background:var(--cyan); }
+.button-secondary:hover:not(:disabled) { background:var(--yellow); }
+.nav-link-active,.nav-link-active:hover { background:linear-gradient(135deg,var(--red),var(--magenta)); }
+.brand-mark { background:linear-gradient(135deg,var(--red),var(--orange)); }
+.field input:focus,.field select:focus,.field textarea:focus,.input:focus { border-color:var(--magenta); box-shadow:4px 4px 0 var(--magenta); }
+
+/* ---------- Hero: electric gradient panel + voxel scene ---------- */
+.journey-hero { background:linear-gradient(135deg,#3b1cff 0%,#7b2cff 38%,#e0158f 72%,#ff6a00 100%); box-shadow:8px 8px 0 var(--edge), 16px 16px 0 var(--cyan); margin-bottom:46px; grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr); padding-right:0; overflow:hidden; }
+.journey-hero::before { opacity:.22; }
+.journey-hero h2 { text-shadow:4px 4px 0 #0d1226; }
+.journey-hero h2 em { color:var(--yellow); text-shadow:4px 4px 0 #0d1226; }
+.voxel-scene { position:relative; width:100%; min-height:260px; }
+.voxel-scene canvas { display:block; width:100%; height:100%; }
+.journey-hero .voxel-scene { height:400px; margin:-36px 0 -44px; }
+.hero-voxels { }
+.landing-hero .hero-voxels { height:600px; margin-right:-40px; }
+.auth-voxels { height:340px; max-width:540px; margin-top:24px; }
+
+/* ---------- Color-cycling cards ---------- */
+.card { box-shadow:6px 6px 0 var(--pop, var(--hard)); }
+.trip-card:hover { box-shadow:9px 9px 0 var(--pop, var(--hard)), 12px 12px 0 var(--cyan); }
+.trip-card-header { background:var(--accent, var(--navy)); }
+.trip-card-header>span:first-child { color:#fff; text-shadow:1px 1px 0 #0d1226; }
+.trip-list>.trip-card:nth-child(4n+1),.grid>.card:nth-child(4n+1),.feature-grid>.feature-card:nth-child(4n+1) { --accent:#7b2cff; --pop:#ff2e9a; }
+.trip-list>.trip-card:nth-child(4n+2),.grid>.card:nth-child(4n+2),.feature-grid>.feature-card:nth-child(4n+2) { --accent:#e0158f; --pop:#ffd60a; }
+.trip-list>.trip-card:nth-child(4n+3),.grid>.card:nth-child(4n+3),.feature-grid>.feature-card:nth-child(4n+3) { --accent:#0a8fd8; --pop:#19e58a; }
+.trip-list>.trip-card:nth-child(4n+4),.grid>.card:nth-child(4n+4),.feature-grid>.feature-card:nth-child(4n+4) { --accent:#ff6a00; --pop:#7b2cff; }
+.metric-card { background-image:linear-gradient(var(--accent, var(--red)), var(--accent, var(--red))); background-size:100% 10px; background-repeat:no-repeat; }
+.feature-card { box-shadow:6px 6px 0 var(--pop, var(--hard)); }
+.feature-card>svg { color:var(--accent, var(--red)); }
+.modal { box-shadow:10px 10px 0 var(--magenta), 18px 18px 0 var(--cyan); }
+.auth-form-wrap { box-shadow:10px 10px 0 var(--magenta), 18px 18px 0 var(--cyan); }
+.search-card { --pop:var(--purple); }
+
+/* ---------- Badges, seats, charts ---------- */
+.status-confirmed { background:var(--green2); }
+.status-scheduled { background:var(--cyan); }
+.status-used,.status-completed { background:#cdb8ff; }
+.seat { background:color-mix(in srgb,var(--cyan) 20%, var(--panel)); }
+.seat-selected,.seat-selected:hover:not(:disabled) { background:linear-gradient(135deg,var(--red),var(--magenta)); }
+.legend-chip.selected { background:var(--magenta); }
+.chart-row:nth-child(4n+1) .chart-bar { background:repeating-linear-gradient(135deg,#7b2cff 0 8px,#5f1ed1 8px 16px); }
+.chart-row:nth-child(4n+2) .chart-bar { background:repeating-linear-gradient(135deg,#ff2e9a 0 8px,#d01278 8px 16px); }
+.chart-row:nth-child(4n+3) .chart-bar { background:repeating-linear-gradient(135deg,#12c8ec 0 8px,#0a9fc0 8px 16px); }
+.chart-row:nth-child(4n+4) .chart-bar { background:repeating-linear-gradient(135deg,#ff8a00 0 8px,#d96f00 8px 16px); }
+.upcoming-row:nth-child(3n+1) .upcoming-date { background:var(--yellow); }
+.upcoming-row:nth-child(3n+2) .upcoming-date { background:var(--green2); }
+.upcoming-row:nth-child(3n+3) .upcoming-date { background:var(--cyan); }
+.empty-icon,.metric-icon,.vehicle-illustration,.scan-placeholder-icon { background:var(--accent, var(--purple)); color:#fff; }
+.vehicle-grid>.vehicle-card:nth-child(4n+1) .vehicle-illustration { --accent:var(--purple); }
+.vehicle-grid>.vehicle-card:nth-child(4n+2) .vehicle-illustration { --accent:var(--magenta); }
+.vehicle-grid>.vehicle-card:nth-child(4n+3) .vehicle-illustration { --accent:var(--blue); }
+.vehicle-grid>.vehicle-card:nth-child(4n+4) .vehicle-illustration { --accent:var(--orange); }
+.date-chip,.capacity-chip { background:var(--green2); }
+.eyebrow { background:var(--yellow); }
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px) { .landing-hero .hero-voxels { height:480px; margin-right:0; } }
+@media (max-width:760px) {
+  .journey-hero { grid-template-columns:1fr; padding:28px 24px 0; }
+  .journey-hero .voxel-scene { height:300px; margin:0 -24px -10px; width:calc(100% + 48px); }
+  .landing-hero .hero-voxels { height:380px; max-width:520px; margin:0 auto; }
+}
+@media (max-width:480px) { .journey-hero .voxel-scene { height:260px; } }

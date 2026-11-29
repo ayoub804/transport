@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BusFront, MapPin, ScanLine, ShieldCheck, Ticket, Users } from "lucide-react";
-import { LinkedRings } from "@/components/linked-rings";
 import { ReactiveBackground } from "@/components/reactive-background";
 import { Reveal } from "@/components/reveal";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { VoxelScene } from "@/components/voxel-scene";
 
 export default function HomePage() {
   return (
@@ -22,7 +22,7 @@ export default function HomePage() {
               <h1>Connect the<br />journey.<br /><span>Travel with<br />Wayfare.</span></h1>
               <div className="hero-actions"><Link href="/trips" className="line-link">EXPLORE JOURNEYS <ArrowRight size={16} /></Link><Link href="/register" className="line-link">JOIN THE JOURNEY <ArrowRight size={16} /></Link></div>
             </div>
-            <LinkedRings />
+            <VoxelScene className="hero-voxels" />
           </div>
           <div className="hero-bottom"><div className="hero-stamp"><span><BusFront size={25} /><small>WAYFARE TRANSPORT</small></span><span>YOUR ROUTE<br />YOUR SEAT · YOUR WAY</span></div><p>People and places. Better connected.<br />From your first search to the next stop.</p></div>
         </section>

@@ -62,20 +62,22 @@ npm run dev
 
 The frontend opens at <http://localhost:3000> and expects the API at `API_BASE_URL` in `web/.env.local` (default `http://localhost:3001`). Its server-side session routes proxy API requests and store access tokens in an HttpOnly cookie rather than browser storage.
 
+For an opt-in LAN mode that leaves local startup unchanged, see [docs/LAN_SETUP.md](docs/LAN_SETUP.md).
+
 Available role-based pages:
 
 - Client: `/trips`, `/trips/[id]`, `/my-reservations`
 - Driver: `/driver/trips`, `/driver/trips/[id]`, `/driver/scan`
 - Admin: `/admin/dashboard`, `/admin/vehicles`, `/admin/trips`, `/admin/reservations`
 
-Installable app metadata is served from `/manifest.json`. Driver camera scanning requires camera permission and a secure context (HTTPS, or localhost).
+Installable app metadata is served from `/manifest.json`. Driver camera scanning requires camera permission and a secure context. On another device, use HTTPS with a certificate trusted by that device; plain HTTP on a LAN IP does not permit camera access. `localhost` is secure only when opened on the same device running the browser. Ticket image upload remains available.
 
 The API currently includes:
 
 - Authentication: `POST /auth/register`, `POST /auth/login`, `GET /auth/me`
 - Admin vehicle CRUD: `/vehicles`
 - Public trip search/details/seats: `GET /trips`, `/trips/:id`, `/trips/:id/seats`
-- Admin trip create/update/delete: `/trips`
+- Admin trip create/update/delete: `/trips`. Drivers can also create trips; the API automatically assigns their own account. Drivers can list vehicles to select an existing fleet vehicle.
 - Client reservation create/history/update/cancel: `/reservations`
 - Driver assigned-trip reservations: `GET /driver/trips/:tripId/reservations`
 - Admin reservation list and filters: `GET /reservations`
@@ -107,6 +109,8 @@ The seed script creates:
 These are local development credentials. Change them before exposing any environment beyond local development.
 
 ## Configuration
+
+For Neon, set `DATABASE_URL` to the pooled connection string and `DATABASE_URL_UNPOOLED` to the direct connection string, keeping the SSL parameters supplied by Neon. Prisma uses the direct connection for migrations. For local PostgreSQL, set both variables to the same local URL. Set both variables in the API hosting service as well; the ignored local `.env` file is not uploaded with the repository. Run `npx prisma migrate deploy` against the intended hosted database before using the app.
 
 All service connection settings and signing secrets are read from environment variables. `.env.example` documents the local variables; `.env` is ignored by Git. For production, configure `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `QR_SECRET`, `CORS_ORIGINS`, and `API_PORT` in the process environment. Never reuse development secrets.
 

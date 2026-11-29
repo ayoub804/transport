@@ -52,8 +52,16 @@ async function bootstrap() {
   );
 
   const port = Number(process.env.API_PORT ?? 3001);
-  await app.listen(port);
-  Logger.log(`API listening on port ${port}`, 'Bootstrap');
+  const host = process.env.API_HOST;
+  if (host) {
+    await app.listen(port, host);
+  } else {
+    await app.listen(port);
+  }
+  Logger.log(
+    `API listening on ${host ?? 'all interfaces'}:${port}`,
+    'Bootstrap',
+  );
 }
 
 await bootstrap();

@@ -18,7 +18,12 @@ function diagnose(error) {
   if (message.includes('database_url is not configured')) {
     return 'DATABASE_URL is not configured. Set it in the root .env file or process environment.';
   }
-  if (code === 'P1000' || code === '28P01' || message.includes('password authentication failed')) {
+  if (
+    code === 'P1000' ||
+    code === '28P01' ||
+    message.includes('password authentication failed') ||
+    message.includes('authentication failed against database server')
+  ) {
     return 'Authentication failed. Check the database username and password.';
   }
   if (code === 'P1003' || code === '3D000' || message.includes('database') && message.includes('does not exist')) {

@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Wayfare x Spider-Verse comic skin
+   Loaded AFTER glass.css. Overrides design tokens + components.
+   To revert: remove the `import "./comic.css"` line in layout.tsx.
+   Palette: newsprint white, Spidey red, navy ink, cyan/magenta misregistration.
+   ========================================================================== */
+
+/* ---------- Tokens (light = "Daily Bugle" newsprint, dark = night city) ---------- */
+:root, :root[data-theme="light"] {
+  --paper:#f3eedd; --panel:#fffdf5; --surface:#ece4cc; --hover:#fff1b8;
+  --ink:#0d1226; --muted:#434a66; --faint:#5d6482;
+  --edge:#0d1226; --hard:#0d1226; --line:rgb(13 18 38 / 16%); --strong:#0d1226;
+  --dot:rgb(13 18 38 / 13%);
+  --red:#e11d3f; --navy:#16275a; --cyan:#12c8ec; --magenta:#ff2e9a; --yellow:#ffd60a;
+  --lime:#e11d3f; --green:#16275a; --green-dark:#0d1a42; --white:#fffdf5; --danger:#c8102e;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --paper:#0a1024; --panel:#141d3d; --surface:#1d2850; --hover:#26336a;
+  --ink:#f6f1e3; --muted:#c0c7e0; --faint:#939bbb;
+  --edge:#f6f1e3; --hard:#3a5bff; --line:rgb(246 241 227 / 18%); --strong:#f6f1e3;
+  --dot:rgb(246 241 227 / 9%);
+  --red:#ff3b5c; --navy:#22357a; --cyan:#2fd8f5; --magenta:#ff4db0; --yellow:#ffd60a;
+  --lime:#ff3b5c; --green:#22357a; --green-dark:#162a6a; --white:#141d3d; --danger:#ff6b81;
+  color-scheme:dark;
+}
+:root {
+  --f-display:var(--font-display), Impact, "Arial Narrow Bold", sans-serif;
+  --f-sfx:var(--font-sfx), "Comic Sans MS", Impact, sans-serif;
+  --f-type:var(--font-type), "Courier New", monospace;
+}
+
+/* ---------- Page: newsprint halftone + corner ink ---------- */
+html { background-color:var(--paper); background-image:radial-gradient(var(--dot) 1.2px, transparent 1.7px); background-size:11px 11px; }
+body { background:transparent; color:var(--ink); }
+body::before, body::after { content:""; position:fixed; z-index:-1; pointer-events:none; width:100%; height:100%; inset:0; }
+body::before { background:radial-gradient(circle, var(--red) 1.7px, transparent 2.3px) 0 0/9px 9px; opacity:.5; -webkit-mask-image:linear-gradient(205deg,#000 0,transparent 26%); mask-image:linear-gradient(205deg,#000 0,transparent 26%); }
+body::after { background:radial-gradient(circle, var(--navy) 1.7px, transparent 2.3px) 0 0/9px 9px; opacity:.45; -webkit-mask-image:linear-gradient(25deg,#000 0,transparent 24%); mask-image:linear-gradient(25deg,#000 0,transparent 24%); }
+::selection { color:#0d1226; background:var(--yellow); }
+:focus-visible { outline:3px solid var(--magenta); outline-offset:3px; }
+.skip-link { color:#0d1226; background:var(--yellow); border:3px solid #0d1226; }
+
+/* ---------- Typography ---------- */
+.page-heading h1,.section-title,.journey-hero h2,.modal-head h2,.auth-form-wrap h1,.auth-form-wrap h2,.auth-aside-copy h2,.auth-aside-copy h1,.card-title h2,.card-title h3,.empty-state h3,.summary-route,.reservation-route,.vehicle-main h2,.driver-trip-route,.scan-guidance h3,.landing-section h2,.about-section h2,.feature-card h3,.hero-copy h1,.mini-metric>strong,.upcoming-date strong {
+  font-family:var(--f-display); font-weight:400; text-transform:uppercase; letter-spacing:.015em; color:var(--ink);
+}
+.page-heading h1 { font-size:clamp(38px,5vw,62px); line-height:1; text-shadow:3px 3px 0 var(--red), -1.5px -1.5px 0 var(--cyan); }
+.page-heading p { color:var(--muted); font-family:var(--f-type); font-size:14px; font-weight:700; }
+.section-title { font-size:30px; text-shadow:2px 2px 0 var(--red); }
+.section-subtitle { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.card-title h2,.card-title h3 { font-size:20px; }
+.modal-head h2 { font-size:32px; }
+.reservation-route,.summary-route,.driver-trip-route { font-size:26px; }
+.vehicle-main h2 { font-size:22px; }
+
+/* Caption boxes */
+.eyebrow,.hero-kicker { display:inline-block; font-family:var(--f-type); font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#0d1226; background:var(--yellow); border:2px solid #0d1226; padding:3px 9px; transform:rotate(-1.5deg); box-shadow:3px 3px 0 var(--hard); }
+.hero-kicker { display:inline-flex; align-items:center; gap:8px; }
+.hero-kicker>span { background:var(--red); }
+.nav-caption,.help-card { display:none; }
+
+/* ---------- Buttons: ink outline + hard offset shadow ---------- */
+.button { min-height:46px; padding:0 20px; font-family:var(--f-sfx); font-size:17px; font-weight:400; letter-spacing:.06em; text-transform:uppercase; border:3px solid var(--edge); border-radius:4px; box-shadow:4px 4px 0 var(--hard); transition:transform .1s, box-shadow .1s, background .1s, color .1s; }
+.button:hover:not(:disabled) { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--hard); }
+.button:active:not(:disabled) { transform:translate(3px,3px); box-shadow:0 0 0 var(--hard); }
+.button-primary,.button-dark { color:#fff; background:var(--red); border-color:var(--edge); }
+.button-primary:hover:not(:disabled),.button-dark:hover:not(:disabled) { color:#0d1226; background:var(--yellow); border-color:var(--edge); }
+.button-secondary { color:var(--ink); background:var(--panel); border-color:var(--edge); }
+.button-secondary:hover:not(:disabled) { color:#0d1226; background:var(--yellow); border-color:var(--edge); }
+.button-danger { color:var(--danger); background:var(--panel); border-color:var(--danger); box-shadow:4px 4px 0 var(--danger); }
+.button-ghost { color:var(--muted); background:transparent; border-color:transparent; box-shadow:none; }
+.button-ghost:hover:not(:disabled) { color:var(--ink); background:var(--hover); border-color:var(--edge); box-shadow:none; transform:none; }
+.button-small { min-height:38px; padding:0 14px; font-size:15px; box-shadow:3px 3px 0 var(--hard); }
+.icon-button { border:2px solid transparent; }
+.icon-button:hover { color:#0d1226; background:var(--yellow); border-color:#0d1226; }
+
+/* ---------- Cards / panels ---------- */
+.card { background:var(--panel); border:3px solid var(--edge); border-radius:6px; box-shadow:6px 6px 0 var(--hard); }
+.card-pad { padding:26px; }
+.empty-state { background-image:radial-gradient(var(--line) 1.4px, transparent 1.8px); background-size:12px 12px; }
+.empty-icon,.metric-icon,.vehicle-illustration,.scan-placeholder-icon { color:#0d1226; background:var(--yellow); border:3px solid #0d1226; border-radius:4px; transform:rotate(-4deg); box-shadow:3px 3px 0 var(--hard); }
+.empty-state h3 { font-size:26px; }
+.empty-state p { color:var(--muted); font-weight:600; }
+
+/* ---------- Forms ---------- */
+.field label,.field-label { font-family:var(--f-type); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); }
+.field input,.field select,.field textarea,.input,.sort-control select { color:var(--ink); background:var(--panel); border:3px solid var(--edge); border-radius:4px; font-weight:600; box-shadow:3px 3px 0 var(--line); }
+.field input:focus,.field select:focus,.field textarea:focus,.input:focus { border-color:var(--red); box-shadow:4px 4px 0 var(--red); outline:none; }
+.field input::placeholder { color:var(--faint); font-weight:500; }
+.input-icon>svg { color:var(--red); }
+.sort-control { font-family:var(--f-type); font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink); }
+
+/* ---------- Top navigation ---------- */
+.sidebar { background:var(--panel); backdrop-filter:none; border-bottom:4px solid var(--edge); box-shadow:0 6px 0 var(--red); }
+.brand-lockup strong { font-family:var(--f-display); font-weight:400; font-size:30px; letter-spacing:.02em; text-transform:uppercase; color:var(--red); text-shadow:2px 2px 0 var(--edge); }
+.brand-lockup:hover strong { animation:glitch .4s steps(2) 1; }
+.brand-lockup small { font-family:var(--f-type); font-weight:700; font-size:9px; letter-spacing:.16em; color:var(--muted); }
+.brand-mark { width:42px; height:42px; color:#fff; background:var(--red); border:3px solid var(--edge); border-radius:4px; transform:rotate(-6deg); box-shadow:3px 3px 0 var(--hard); }
+.nav-link { font-family:var(--f-sfx); font-size:17px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); border:2px solid transparent; border-radius:3px; transition:transform .1s, background .1s; }
+.nav-link:hover { color:#0d1226; background:var(--yellow); border-color:#0d1226; transform:rotate(-1.5deg); }
+.nav-link-active,.nav-link-active:hover { color:#fff; background:var(--red); border-color:var(--edge); box-shadow:3px 3px 0 var(--hard); transform:rotate(-1.5deg); }
+.nav-link-active svg { color:#fff; }
+.avatar,.top-avatar { color:#0d1226; background:var(--yellow); border:3px solid #0d1226; font-family:var(--f-display); }
+.user-meta strong { font-family:var(--f-type); font-weight:700; }
+.user-meta small { color:var(--muted); }
+.logout-button { color:var(--ink); }
+.logout-button:hover { color:#0d1226; background:var(--yellow); }
+.topbar { background:transparent; }
+.breadcrumb { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.breadcrumb strong { font-family:var(--f-display); font-weight:400; font-size:16px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); }
+.crumb-slash { color:var(--red); }
+.secure-label { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.secure-label span { background:var(--cyan); border:2px solid var(--edge); width:10px; height:10px; }
+.footer-note { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.footer-note span { color:var(--red); }
+
+/* ---------- Slanted panel divider under every page heading ---------- */
+.page-heading { position:relative; padding-bottom:30px; margin-bottom:34px; }
+.page-heading::after { content:""; position:absolute; left:0; right:0; bottom:0; height:12px; background:var(--edge); transform:rotate(-.7deg); box-shadow:0 5px 0 var(--red); }
+
+/* ---------- Hero: navy comic panel with halftone ---------- */
+.journey-hero { position:relative; min-height:300px; padding:36px 40px; margin-bottom:30px; color:#fff; background:var(--navy); border:4px solid var(--edge); border-radius:6px; box-shadow:8px 8px 0 var(--red); overflow:hidden; }
+.journey-hero::before { content:""; position:absolute; inset:0; background:radial-gradient(circle,#fff 1.4px,transparent 2px) 0 0/10px 10px; opacity:.16; -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 100%); mask-image:linear-gradient(100deg,transparent 35%,#000 100%); pointer-events:none; }
+.journey-hero>* { position:relative; z-index:1; }
+.journey-hero h2 { margin:18px 0 14px; font-size:clamp(42px,5.4vw,76px); line-height:.95; color:#fff; text-shadow:4px 4px 0 var(--red); }
+.journey-hero h2 em { color:var(--yellow); font-style:normal; text-shadow:4px 4px 0 #0d1226; }
+.journey-hero p { color:#dfe5ff; font-family:var(--f-type); font-size:14px; font-weight:700; }
+.comic-art { width:100%; max-width:480px; height:auto; justify-self:end; overflow:visible; }
+
+/* ---------- Search + trip cards ---------- */
+.search-card-heading>span { font-family:var(--f-display); font-size:22px; font-weight:400; text-transform:uppercase; letter-spacing:.03em; color:var(--ink); }
+.search-card-heading small { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.swap-button { color:var(--ink); }
+.trip-card { --pad:24px; padding:0 var(--pad) var(--pad); overflow:hidden; transition:transform .12s, box-shadow .12s; }
+.trip-card:hover { border-color:var(--edge); transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--hard), 12px 12px 0 var(--cyan); }
+.trip-card-header { margin:0 calc(var(--pad) * -1); padding:12px var(--pad) 20px; border:0; color:#fff; background:var(--navy); clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),0 100%); font-family:var(--f-type); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.trip-card-header>span:first-child { color:var(--yellow); }
+.route-point strong { font-family:var(--f-display); font-size:24px; font-weight:400; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); }
+.route-point small { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.route-line { height:4px; background:var(--edge); }
+.route-line:after { top:-5px; right:-1px; width:10px; height:10px; border-top:4px solid var(--edge); border-right:4px solid var(--edge); }
+.trip-meta strong { font-weight:800; color:var(--ink); }
+.trip-meta small { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.date-chip,.capacity-chip { color:#0d1226; background:var(--yellow); border:2px solid #0d1226; border-radius:2px; box-shadow:2px 2px 0 var(--hard); font-family:var(--f-type); font-weight:700; }
+.journey-benefits { border-top:4px solid var(--edge); color:var(--ink); font-family:var(--f-type); font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.journey-benefits svg { color:var(--red); }
+.back-link,.text-link { font-family:var(--f-type); font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink); }
+.back-link:hover,.text-link:hover { color:var(--red); }
+
+/* ---------- Status badges (stickers) ---------- */
+.status-badge { padding:4px 9px; color:#0d1226; border:2px solid #0d1226; border-radius:2px; box-shadow:2px 2px 0 var(--hard); font-family:var(--f-type); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.status-badge::before { display:none; }
+.status-confirmed,.status-scheduled { background:var(--cyan); }
+.status-used,.status-completed { background:#e9e4d1; }
+.status-cancelled { color:#fff; background:var(--red); }
+
+/* ---------- Tables ---------- */
+th { color:#fff; background:var(--navy); border-bottom:3px solid var(--edge); font-family:var(--f-type); font-weight:700; letter-spacing:.1em; }
+td { color:var(--ink); border-bottom:2px dashed var(--line); font-weight:600; }
+tbody tr:hover { background:var(--hover); }
+.table-primary { font-weight:800; color:var(--ink); }
+.table-secondary,.id-text { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.reservation-details,.driver-trip-info,.driver-trip-date,.summary-row { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.reservation-route span { color:var(--red); }
+.driver-trip-route i,.summary-route i { background:var(--edge); height:4px; }
+.summary-rule { height:4px; background:var(--edge); }
+.summary-total,.summary-total strong { color:var(--ink); font-weight:800; }
+
+/* ---------- Dashboard ---------- */
+.metric-card { min-height:172px; }
+.metric-label { font-family:var(--f-type); font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.metric-value { font-family:var(--f-display); font-size:58px; font-weight:400; letter-spacing:.01em; color:var(--ink); text-shadow:3px 3px 0 var(--red); }
+.metric-foot { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.mini-metric { background:var(--panel); border:3px solid var(--edge); }
+.chart-track { height:16px; background:var(--surface); border:2px solid var(--edge); border-radius:2px; }
+.chart-bar { border-radius:0; background:repeating-linear-gradient(135deg,var(--red) 0 8px,#a8102b 8px 16px); }
+.chart-label strong,.upcoming-info strong { font-weight:800; color:var(--ink); }
+.upcoming-date { color:#0d1226; background:var(--yellow); border:2px solid #0d1226; border-radius:2px; }
+.upcoming-row,.vehicle-card,.vehicle-card:nth-child(odd) { border-color:var(--line); }
+
+/* ---------- Seat map ---------- */
+.seat-layout { background:var(--surface); border:3px solid var(--edge); border-radius:6px; box-shadow:5px 5px 0 var(--hard); }
+.seat { font-family:var(--f-display); font-size:18px; font-weight:400; color:var(--ink); background:var(--panel); border:3px solid var(--edge); border-radius:4px 4px 2px 2px; box-shadow:2px 2px 0 var(--hard); transition:transform .1s, background .1s; }
+.seat:hover:not(:disabled) { color:#0d1226; background:var(--yellow); border-color:var(--edge); transform:translate(-1px,-1px) rotate(-2deg); }
+.seat-selected,.seat-selected:hover:not(:disabled) { color:#fff; background:var(--red); border-color:var(--edge); box-shadow:3px 3px 0 var(--hard); transform:rotate(-3deg) scale(1.06); }
+.seat-taken { color:var(--faint); background:radial-gradient(var(--line) 1.4px,transparent 1.8px) 0 0/7px 7px, var(--surface); border:3px dashed var(--faint); box-shadow:none; opacity:.8; }
+.legend-chip { background:var(--panel); border:2px solid var(--edge); border-radius:2px; }
+.legend-chip.selected { background:var(--red); border-color:var(--edge); }
+.legend-chip.taken { background:var(--surface); border:2px dashed var(--faint); }
+.seat-legend,.driver-cabin { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.driver-cabin span { color:#0d1226; background:var(--yellow); border:2px solid #0d1226; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop { background:radial-gradient(rgb(255 255 255 / 10%) 1.2px,transparent 1.6px) 0 0/9px 9px, rgb(5 8 22 / 74%); backdrop-filter:none; }
+.modal { background:var(--panel); border:4px solid var(--edge); border-radius:6px; box-shadow:10px 10px 0 var(--red); }
+.modal-head p { color:var(--muted); font-weight:600; }
+.ticket-image { background:#fff; border:3px solid #0d1226; border-radius:4px; }
+
+/* ---------- Alerts + scanner ---------- */
+.alert { border:3px solid var(--edge); border-radius:4px; box-shadow:4px 4px 0 var(--hard); font-weight:700; }
+.alert-error { color:#fff; background:var(--red); }
+.alert-success { color:#0d1226; background:var(--cyan); }
+.alert button { text-decoration:underline; text-underline-offset:3px; }
+.scan-result { color:#0d1226; background:var(--cyan); border:3px solid var(--edge); border-radius:4px; box-shadow:4px 4px 0 var(--hard); }
+.scan-result strong,.scan-result p { color:#0d1226; }
+.scan-result>svg { color:currentColor; }
+.scan-result-invalid { color:#fff; background:var(--red); }
+.scan-result-invalid strong,.scan-result-invalid p { color:#fff; }
+.scan-reservation-id { color:#0d1226 !important; }
+.scanner-frame { border:4px solid var(--edge); border-radius:6px; box-shadow:6px 6px 0 var(--hard); }
+.scanner-overlay { border:4px dashed var(--yellow); border-radius:6px; }
+.scanner-placeholder svg { color:var(--yellow); }
+.scan-placeholder>strong,.scan-guidance h3 { color:var(--ink); }
+
+/* ---------- Auth pages ---------- */
+.auth-form-wrap { background:var(--panel); border:4px solid var(--edge); border-radius:6px; box-shadow:10px 10px 0 var(--red); backdrop-filter:none; }
+.auth-form-wrap h1,.auth-form-wrap h2 { font-size:38px; letter-spacing:.02em; text-shadow:2px 2px 0 var(--red); }
+.auth-aside-copy h2,.auth-aside-copy h1 { font-size:clamp(50px,6vw,88px); line-height:.95; text-shadow:4px 4px 0 var(--red); }
+.auth-aside-copy h2 em,.auth-aside-copy h1 em { color:var(--red); font-style:normal; text-shadow:4px 4px 0 var(--edge); }
+.auth-aside-copy p,.auth-form-wrap>p { color:var(--muted); font-weight:600; }
+.auth-switch,.auth-form-note,.auth-bottom,.auth-header-link { font-family:var(--f-type); font-weight:700; color:var(--muted); }
+.auth-switch a { color:var(--red); font-weight:800; }
+.role-option { background:var(--panel); border:3px solid var(--edge); border-radius:4px; box-shadow:3px 3px 0 var(--hard); }
+.role-option.selected { color:#0d1226; background:var(--yellow); border-color:var(--edge); }
+.role-option.selected strong,.role-option.selected span,.role-option.selected>svg { color:#0d1226; }
+
+/* ---------- Landing page (colors only; the 3D rings keep their own palette) ---------- */
+.hero-copy h1 { font-size:clamp(60px,8vw,120px); line-height:.92; letter-spacing:.01em; color:var(--ink); }
+.hero-copy h1>span { background:none; color:var(--red); -webkit-text-fill-color:var(--red); text-shadow:4px 4px 0 var(--edge); }
+.feature-card { background:var(--panel); border:3px solid var(--edge); border-radius:6px; box-shadow:6px 6px 0 var(--hard); }
+.feature-card:hover { background:var(--hover); border-color:var(--edge); transform:translate(-2px,-2px); }
+.feature-card>svg { color:var(--red); }
+.hero-stamp { border:3px solid var(--edge); background:var(--panel); color:var(--ink); }
+.hero-stamp>span+span { border-color:var(--edge); }
+.public-footer { border-top:4px solid var(--edge); }
+.step-number { color:#0d1226; background:var(--yellow); border:3px solid #0d1226; }
+.line-link { border-color:var(--edge); }
+
+@keyframes glitch {
+  0% { text-shadow:2px 2px 0 var(--edge); }
+  33% { text-shadow:-3px 0 0 var(--cyan), 3px 0 0 var(--magenta); transform:translateX(1px); }
+  66% { text-shadow:3px 0 0 var(--cyan), -3px 0 0 var(--magenta); transform:translateX(-1px); }
+  100% { text-shadow:2px 2px 0 var(--edge); }
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width:760px) {
+  .sidebar { border-bottom:0; border-right:4px solid var(--edge); box-shadow:6px 0 0 var(--red); }
+  .topbar { background:var(--panel); border-bottom:4px solid var(--edge); backdrop-filter:none; }
+  .trip-card { --pad:18px; }
+  .page-heading h1 { font-size:38px; }
+  .journey-hero { padding:28px 24px; }
+  .metric-value { font-size:46px; }
+}
+@media (max-width:480px) {
+  .trip-card { --pad:16px; }
+  .journey-hero .comic-art { display:none; }
+  .journey-hero h2 { font-size:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .trip-card:hover,.nav-link:hover,.nav-link-active,.seat:hover:not(:disabled),.seat-selected,.feature-card:hover,.button:hover:not(:disabled),.button:active:not(:disabled) { transform:none; }
+  .brand-lockup:hover strong { animation:none; }
+}
